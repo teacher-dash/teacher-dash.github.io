@@ -36,7 +36,7 @@ button[disabled]{opacity:.6}
 </div>
 <script>
 (function(){
-  var SALT='CpyarTRO7HRUAQBOtBgzgg==',ITER=600000,KEY=null;
+  var SALT='nmIXf6LIjr1kTHDGGK2nbw==',ITER=600000,KEY=null;
   var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
   function derive(code){return crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']).then(function(k){
     return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['decrypt'])})}
